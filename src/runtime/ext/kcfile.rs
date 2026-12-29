@@ -22,6 +22,7 @@ impl Extension for FileObject {
         let path = arg_s(args, 0);
         let path = path.trim_end_matches(['\\', '/']);
         match idx {
+            2 => Some(fs.exists(path) || fs.dir_exists(path)),
             4 => Some(fs.exists(path)),
             5 => Some(fs.dir_exists(path)),
             _ => None,
